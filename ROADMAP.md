@@ -5,7 +5,7 @@ The scheduled Claude task takes the first unchecked item, does it on a new branc
 Concept: scrolling walks the visitor through a room. Each part of the room is a section about Ryan, and one area is stacked with engineering projects.
 
 ## Foundation
-- [ ] Static site skeleton: `index.html`, `css/`, `js/`, no build step, works when opened from GitHub Pages. Add a `.nojekyll` file.
+- [x] Static site skeleton: `index.html`, `css/`, `js/`, no build step, works when opened from GitHub Pages. Add a `.nojekyll` file.
 - [ ] Scroll engine: a fixed "camera" view whose position through the room is driven by scroll progress (vanilla JS or GSAP ScrollTrigger from a CDN). Placeholder boxes for each stop.
 - [ ] Room layout with 5 stops: entrance (name + one-line intro), desk (about / story), wall of awards and roles (TJHSST UAV, Team Tiny House, football captain, Frando's), engineering shelf (projects), door out (contact).
 - [ ] Reduced-motion and mobile fallback: with `prefers-reduced-motion` or a narrow screen, show the same sections as a normal vertical page.
