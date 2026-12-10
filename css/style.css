@@ -86,6 +86,126 @@ a {
   margin: 0 0 0.5rem;
 }
 
+.stop h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 0 0.5rem;
+}
+
+/* Placeholder box for each stop; the room layout item replaces these. */
+.stop__box {
+  width: 100%;
+  max-width: 40rem;
+  padding: calc(var(--space) * 1.5);
+  border: 2px dashed var(--muted);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.stop__label {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stop-nav ol {
+  list-style: none;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+/*
+ * Scroll engine. These rules apply only when js/main.js turns the engine on
+ * (it adds .has-scroll-engine to <html>). Otherwise everything above is a
+ * normal vertical page.
+ */
+.has-scroll-engine .camera {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.has-scroll-engine .world {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Faint floor grid across the whole room so movement is visible. */
+.has-scroll-engine .world::before {
+  content: "";
+  position: absolute;
+  /* Extends half a screen past the room so the edge stays out of view
+     while the camera pulls back between stops. */
+  left: -50%;
+  top: -50%;
+  width: calc((var(--world-cols, 1) + 1) * 100%);
+  height: calc((var(--world-rows, 1) + 1) * 100%);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  pointer-events: none;
+}
+
+.has-scroll-engine .stop {
+  position: absolute;
+  left: calc(var(--stop-x, 0) * 100%);
+  top: calc(var(--stop-y, 0) * 100%);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: calc(var(--space) * 3);
+  align-items: center;
+  opacity: 0.4;
+  transition: opacity 0.4s ease;
+}
+
+.has-scroll-engine .stop.is-active {
+  opacity: 1;
+}
+
+.has-scroll-engine .stop-nav {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.has-scroll-engine .stop-nav ol {
+  flex-wrap: nowrap;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.875rem;
+}
+
+.has-scroll-engine .stop-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.has-scroll-engine .stop-nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.has-scroll-engine .stop-nav a:hover,
+.has-scroll-engine .stop-nav a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
