@@ -15,11 +15,68 @@
   </header>
 
   <main id="main">
-    <!-- Room stops are added by later roadmap items (scroll engine, room layout). -->
-    <section class="stop" id="entrance" aria-labelledby="entrance-title">
-      <h1 id="entrance-title">[NAME]</h1>
-      <p>[TAGLINE]</p>
-    </section>
+    <!--
+      Scroll engine: .room is the scroll track, .camera is the fixed view,
+      .world holds the stops. Each stop's place in the room is set with
+      data-x / data-y (in screens). Without JS, with reduced motion or on a
+      narrow screen, the stops show as a normal vertical page.
+      The real room layout comes in the "Room layout" roadmap item.
+    -->
+    <div class="room" data-room>
+      <div class="camera" data-camera>
+        <nav class="stop-nav" aria-label="Room stops">
+          <ol>
+            <li><a href="#entrance">Entrance</a></li>
+            <li><a href="#desk">Desk</a></li>
+            <li><a href="#wall">Wall</a></li>
+            <li><a href="#shelf">Shelf</a></li>
+            <li><a href="#door">Door</a></li>
+          </ol>
+        </nav>
+
+        <div class="world" data-world>
+          <section class="stop" id="entrance" data-stop data-x="0" data-y="1" aria-labelledby="entrance-title">
+            <div class="stop__box">
+              <p class="stop__label">Stop 1 · Entrance</p>
+              <h1 id="entrance-title">[NAME]</h1>
+              <p>[TAGLINE]</p>
+            </div>
+          </section>
+
+          <section class="stop" id="desk" data-stop data-x="1" data-y="1" aria-labelledby="desk-title">
+            <div class="stop__box">
+              <p class="stop__label">Stop 2 · Desk</p>
+              <h2 id="desk-title">About</h2>
+              <p>[ABOUT TEXT]</p>
+            </div>
+          </section>
+
+          <section class="stop" id="wall" data-stop data-x="1" data-y="0" aria-labelledby="wall-title">
+            <div class="stop__box">
+              <p class="stop__label">Stop 3 · Wall</p>
+              <h2 id="wall-title">Awards and roles</h2>
+              <p>[ROLES PLACEHOLDER]</p>
+            </div>
+          </section>
+
+          <section class="stop" id="shelf" data-stop data-x="2" data-y="0" aria-labelledby="shelf-title">
+            <div class="stop__box">
+              <p class="stop__label">Stop 4 · Engineering shelf</p>
+              <h2 id="shelf-title">Projects</h2>
+              <p>[PROJECTS PLACEHOLDER]</p>
+            </div>
+          </section>
+
+          <section class="stop" id="door" data-stop data-x="2" data-y="1" aria-labelledby="door-title">
+            <div class="stop__box">
+              <p class="stop__label">Stop 5 · Door out</p>
+              <h2 id="door-title">Contact</h2>
+              <p>[CONTACT PLACEHOLDER]</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
