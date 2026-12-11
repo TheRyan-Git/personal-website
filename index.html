@@ -20,7 +20,14 @@
       .world holds the stops. Each stop's place in the room is set with
       data-x / data-y (in screens). Without JS, with reduced motion or on a
       narrow screen, the stops show as a normal vertical page.
-      The real room layout comes in the "Room layout" roadmap item.
+
+      Room layout (seen side-on, like a cut-away of one long wall):
+        row 0 (upper wall):            [ wall of frames ] [ engineering shelf ]
+        row 1 (floor level): [ entrance ] [ desk         ] [ door out          ]
+      The path walks in, goes to the desk, looks up at the frames above it,
+      moves along to the shelf, then drops down to the door out.
+      Drawings marked aria-hidden are decoration only and are hidden in the
+      vertical fallback.
     -->
     <div class="room" data-room>
       <div class="camera" data-camera>
@@ -35,41 +42,131 @@
         </nav>
 
         <div class="world" data-world>
-          <section class="stop" id="entrance" data-stop data-x="0" data-y="1" aria-labelledby="entrance-title">
-            <div class="stop__box">
-              <p class="stop__label">Stop 1 · Entrance</p>
+          <!-- Room shell: wallpaper, ceiling and floor behind every stop. -->
+          <div class="room-shell" aria-hidden="true">
+            <div class="room-shell__ceiling"></div>
+            <div class="room-shell__floor"></div>
+          </div>
+
+          <!-- Stop 1: the doorway you walk in through. -->
+          <section class="stop stop--floor stop--scene-left" id="entrance" data-stop data-x="0" data-y="1" aria-labelledby="entrance-title">
+            <div class="scene scene--doorway" aria-hidden="true">
+              <svg viewBox="0 0 220 380" focusable="false">
+                <rect class="s-trim" x="10" y="10" width="170" height="370"/>
+                <rect class="s-outside" x="24" y="24" width="142" height="356"/>
+                <rect class="s-outside-ground" x="24" y="318" width="142" height="62"/>
+                <polygon class="s-wood" points="166,24 214,6 214,374 166,380"/>
+                <polygon class="s-shade" points="176,60 204,50 204,190 176,196"/>
+                <polygon class="s-shade" points="176,214 204,210 204,350 176,356"/>
+                <circle class="s-metal" cx="206" cy="200" r="5"/>
+                <rect class="s-mat" x="30" y="373" width="130" height="7" rx="2"/>
+              </svg>
+            </div>
+            <div class="stop__panel">
+              <p class="stop__label">Entrance</p>
               <h1 id="entrance-title">[NAME]</h1>
-              <p>[TAGLINE]</p>
+              <p>[ONE-LINE INTRO]</p>
             </div>
           </section>
 
-          <section class="stop" id="desk" data-stop data-x="1" data-y="1" aria-labelledby="desk-title">
-            <div class="stop__box">
-              <p class="stop__label">Stop 2 · Desk</p>
+          <!-- Stop 2: the desk (about / story). -->
+          <section class="stop stop--floor stop--scene-right" id="desk" data-stop data-x="1" data-y="1" aria-labelledby="desk-title">
+            <div class="scene scene--desk" aria-hidden="true">
+              <svg viewBox="0 0 420 300" focusable="false">
+                <polygon class="s-lamp-light" points="262,92 300,92 330,170 226,170"/>
+                <rect class="s-wood" x="20" y="170" width="300" height="14" rx="2"/>
+                <rect class="s-wood-dark" x="34" y="184" width="12" height="116"/>
+                <rect class="s-wood" x="222" y="184" width="90" height="116"/>
+                <rect class="s-panel" x="230" y="196" width="74" height="40" rx="2"/>
+                <rect class="s-panel" x="230" y="246" width="74" height="44" rx="2"/>
+                <circle class="s-metal" cx="267" cy="216" r="3.5"/>
+                <circle class="s-metal" cx="267" cy="268" r="3.5"/>
+                <rect class="s-metal" x="100" y="100" width="90" height="64" rx="4"/>
+                <rect class="s-screen" x="106" y="106" width="78" height="52" rx="2"/>
+                <rect class="s-metal" x="86" y="164" width="118" height="6" rx="2"/>
+                <rect class="s-mug" x="52" y="146" width="20" height="24" rx="3"/>
+                <path class="s-mug-handle" d="M72 152 q10 0 10 8 q0 8 -10 8"/>
+                <ellipse class="s-metal" cx="282" cy="167" rx="22" ry="4"/>
+                <path class="s-lamp-arm" d="M282 166 L262 126 L284 94"/>
+                <polygon class="s-lamp-shade" points="268,96 296,84 306,100 280,110"/>
+                <rect class="s-wood-dark" x="336" y="200" width="64" height="10" rx="3"/>
+                <rect class="s-wood-dark" x="392" y="116" width="10" height="94" rx="3"/>
+                <rect class="s-wood-dark" x="342" y="210" width="6" height="90"/>
+                <rect class="s-wood-dark" x="388" y="210" width="6" height="90"/>
+              </svg>
+            </div>
+            <div class="stop__panel">
+              <p class="stop__label">Desk</p>
               <h2 id="desk-title">About</h2>
               <p>[ABOUT TEXT]</p>
             </div>
           </section>
 
-          <section class="stop" id="wall" data-stop data-x="1" data-y="0" aria-labelledby="wall-title">
-            <div class="stop__box">
-              <p class="stop__label">Stop 3 · Wall</p>
+          <!-- Stop 3: the wall above the desk, hung with frames. -->
+          <section class="stop stop--upper" id="wall" data-stop data-x="1" data-y="0" aria-labelledby="wall-title">
+            <div class="stop__panel stop__panel--bare stop__panel--wide">
+              <p class="stop__label">Wall</p>
               <h2 id="wall-title">Awards and roles</h2>
-              <p>[ROLES PLACEHOLDER]</p>
+              <!-- The "Roles and activities wall" roadmap item fills these frames. -->
+              <ul class="frames">
+                <li class="frame">
+                  <h3 class="frame__title">TJHSST UAV</h3>
+                  <p>[ROLE AND DETAILS]</p>
+                </li>
+                <li class="frame">
+                  <h3 class="frame__title">Team Tiny House</h3>
+                  <p>[ROLE AND DETAILS]</p>
+                </li>
+                <li class="frame">
+                  <h3 class="frame__title">Football captain</h3>
+                  <p>[ROLE AND DETAILS]</p>
+                </li>
+                <li class="frame">
+                  <h3 class="frame__title">Frando&rsquo;s</h3>
+                  <p>[ROLE AND DETAILS]</p>
+                </li>
+              </ul>
             </div>
           </section>
 
-          <section class="stop" id="shelf" data-stop data-x="2" data-y="0" aria-labelledby="shelf-title">
-            <div class="stop__box">
-              <p class="stop__label">Stop 4 · Engineering shelf</p>
+          <!-- Stop 4: the engineering shelf, mounted high on the wall. -->
+          <section class="stop stop--upper" id="shelf" data-stop data-x="2" data-y="0" aria-labelledby="shelf-title">
+            <div class="stop__panel stop__panel--bare stop__panel--wide">
+              <p class="stop__label">Engineering shelf</p>
               <h2 id="shelf-title">Projects</h2>
-              <p>[PROJECTS PLACEHOLDER]</p>
+              <!-- The "Engineering projects shelf" roadmap item renders cards here from data/projects.json. -->
+              <ul class="shelf" data-projects>
+                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
+                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
+                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
+              </ul>
+              <div class="shelf-decor" aria-hidden="true">
+                <span class="book"></span><span class="book book--tall"></span><span class="book book--lean"></span>
+                <span class="shelf-decor__gap"></span>
+                <span class="box"></span>
+                <span class="shelf-decor__gap"></span>
+                <span class="book book--tall"></span><span class="book"></span>
+              </div>
             </div>
           </section>
 
-          <section class="stop" id="door" data-stop data-x="2" data-y="1" aria-labelledby="door-title">
-            <div class="stop__box">
-              <p class="stop__label">Stop 5 · Door out</p>
+          <!-- Stop 5: the door out (contact). -->
+          <section class="stop stop--floor stop--scene-right" id="door" data-stop data-x="2" data-y="1" aria-labelledby="door-title">
+            <div class="scene scene--door" aria-hidden="true">
+              <svg viewBox="0 0 220 400" focusable="false">
+                <rect class="s-exit" x="60" y="0" width="100" height="34" rx="4"/>
+                <text class="s-exit-text" x="110" y="24" text-anchor="middle">EXIT</text>
+                <rect class="s-trim" x="20" y="50" width="180" height="350"/>
+                <rect class="s-wood" x="32" y="62" width="156" height="338"/>
+                <rect class="s-panel" x="52" y="86" width="116" height="120" rx="3"/>
+                <rect class="s-panel" x="52" y="226" width="116" height="150" rx="3"/>
+                <circle class="s-metal" cx="166" cy="226" r="8"/>
+                <rect class="s-metal" x="150" y="222" width="22" height="8" rx="4"/>
+                <rect class="s-lamp-light" x="40" y="395" width="140" height="5"/>
+              </svg>
+            </div>
+            <div class="stop__panel">
+              <p class="stop__label">Door out</p>
               <h2 id="door-title">Contact</h2>
               <p>[CONTACT PLACEHOLDER]</p>
             </div>

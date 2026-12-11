@@ -7,6 +7,23 @@
   --accent: #2f5d8a;
   --space: 1rem;
   --max-width: 60rem;
+  /* Room palette (placeholder until the visual style pass). */
+  --wall: #efe9df;
+  --wall-stripe: rgba(80, 60, 30, 0.035);
+  --floor: #c9a77c;
+  --floor-line: rgba(60, 40, 20, 0.12);
+  --baseboard: #fbf8f2;
+  --ceiling: #e2dacd;
+  --wood: #a5774a;
+  --wood-dark: #6b4828;
+  --metal: #8b9097;
+  --paper: #fffdf8;
+  --outside: #d4e6f3;
+  --outside-ground: #b9d3a5;
+  --lamp: #ffd98a;
+  --exit: #2b7a4b;
+  /* Height of the visible floor strip. The camera is one viewport tall. */
+  --floor-h: 16vh;
   color-scheme: light dark;
 }
 
@@ -16,6 +33,20 @@
     --fg: #ececea;
     --muted: #a3a39d;
     --accent: #8db4dc;
+    --wall: #24221f;
+    --wall-stripe: rgba(255, 255, 255, 0.025);
+    --floor: #3b3027;
+    --floor-line: rgba(0, 0, 0, 0.25);
+    --baseboard: #3a3732;
+    --ceiling: #1b1a18;
+    --wood: #7c5836;
+    --wood-dark: #4b331e;
+    --metal: #6c7178;
+    --paper: #2c2a26;
+    --outside: #1e2c3b;
+    --outside-ground: #24331f;
+    --lamp: #ffcf70;
+    --exit: #3a9a62;
   }
 }
 
@@ -91,14 +122,89 @@ a {
   margin: 0 0 0.5rem;
 }
 
-/* Placeholder box for each stop; the room layout item replaces these. */
-.stop__box {
+/* Content panel for each stop: a sheet pinned to the wall. */
+.stop__panel {
   width: 100%;
   max-width: 40rem;
   padding: calc(var(--space) * 1.5);
-  border: 2px dashed var(--muted);
-  border-radius: 0.75rem;
-  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.stop__panel--wide {
+  max-width: 56rem;
+}
+
+.stop__panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* Decorative drawings only appear inside the room (scroll engine on). */
+.scene {
+  display: none;
+}
+
+/* Wall of frames. */
+.frames {
+  list-style: none;
+  margin: calc(var(--space) * 1.5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: calc(var(--space) * 1.5);
+}
+
+.frame {
+  position: relative;
+  padding: 1rem;
+  border: 0.6rem solid var(--wood-dark);
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 0.35rem color-mix(in srgb, var(--wall) 60%, var(--paper)),
+    0 0.35rem 0.8rem rgba(0, 0, 0, 0.12);
+}
+
+.frame__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.frame p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Engineering shelf: each slot sits on a wooden plank. */
+.shelf {
+  list-style: none;
+  margin: calc(var(--space) * 1.5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+
+.shelf__slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 8rem;
+  padding: 0.75rem 0.75rem 0;
+  border-bottom: 0.75rem solid var(--wood);
+}
+
+.shelf__item {
+  width: 100%;
+  padding: 1.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: var(--paper);
+  text-align: center;
+}
+
+.shelf-decor {
+  display: none;
 }
 
 .stop__label {
@@ -138,21 +244,55 @@ a {
   will-change: transform;
 }
 
-/* Faint floor grid across the whole room so movement is visible. */
-.has-scroll-engine .world::before {
-  content: "";
+/* Room shell: wallpaper, ceiling and floor. It extends half a screen past
+   the room on every side so the edges stay out of view while the camera
+   pulls back between stops. */
+.room-shell {
+  display: none;
+}
+
+.has-scroll-engine .room-shell {
+  display: block;
   position: absolute;
-  /* Extends half a screen past the room so the edge stays out of view
-     while the camera pulls back between stops. */
   left: -50%;
   top: -50%;
   width: calc((var(--world-cols, 1) + 1) * 100%);
   height: calc((var(--world-rows, 1) + 1) * 100%);
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px);
-  background-size: 4rem 4rem;
+  background-color: var(--wall);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--wall-stripe) 0 2px,
+    transparent 2px 3rem
+  );
   pointer-events: none;
+}
+
+.has-scroll-engine .room-shell__ceiling {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(50vh + 1.5rem);
+  background: var(--ceiling);
+  border-bottom: 0.6rem solid var(--baseboard);
+  box-shadow: 0 0.4rem 0.6rem rgba(0, 0, 0, 0.06);
+}
+
+.has-scroll-engine .room-shell__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Half a screen of margin below the room plus the floor strip. */
+  height: calc(50vh + var(--floor-h));
+  background-color: var(--floor);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--floor-line) 0 1px,
+    transparent 1px 7rem
+  );
+  border-top: 0.75rem solid var(--baseboard);
+  box-shadow: 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.06);
 }
 
 .has-scroll-engine .stop {
@@ -164,14 +304,213 @@ a {
   max-width: none;
   min-height: 0;
   margin: 0;
-  padding: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3) 8%;
   align-items: center;
+}
+
+/* Upper-wall stops leave room for the ceiling at the top. */
+.has-scroll-engine .stop--upper {
+  padding-top: calc(var(--space) * 4);
+}
+
+/* Floor-level stops keep their content above the floor strip. */
+.has-scroll-engine .stop--floor {
+  padding-bottom: calc(var(--floor-h) + var(--space) * 3);
+}
+
+.has-scroll-engine .stop--floor .stop__panel {
+  max-width: min(40%, 30rem);
+}
+
+.has-scroll-engine .stop--scene-left {
+  align-items: flex-end;
+}
+
+.has-scroll-engine .stop--scene-right {
+  align-items: flex-start;
+}
+
+/* Only the content dims between stops; the furniture stays solid. */
+.has-scroll-engine .stop__panel {
+  position: relative;
+  z-index: 1;
   opacity: 0.4;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
   transition: opacity 0.4s ease;
 }
 
-.has-scroll-engine .stop.is-active {
+.has-scroll-engine .stop.is-active .stop__panel {
   opacity: 1;
+}
+
+/* Bare panels (wall, shelf) put their content straight on the wall. */
+.has-scroll-engine .stop__panel--bare {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.has-scroll-engine .stop__panel--bare h2 {
+  display: inline-block;
+  padding: 0.3rem 1.25rem;
+  border-radius: 0.3rem;
+  background: var(--wood-dark);
+  color: #f6efe4;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.has-scroll-engine .stop__panel--bare .stop__label {
+  margin-bottom: 0.75rem;
+}
+
+/* Drawings: sit on the floor line, sized as a share of the screen. */
+.has-scroll-engine .scene {
+  display: block;
+  position: absolute;
+  bottom: var(--floor-h);
+  /* As tall as --scene-h, but never wider than --scene-max-w, so drawings
+     stay clear of the panel in tall, narrow windows. */
+  height: min(var(--scene-h, 60%), var(--scene-max-w, 40vw) * var(--scene-ratio, 1));
+  pointer-events: none;
+}
+
+.has-scroll-engine .scene svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.has-scroll-engine .scene--doorway {
+  --scene-h: 64%;
+  --scene-max-w: 34vw;
+  --scene-ratio: 380 / 220;
+  left: 10%;
+  aspect-ratio: 220 / 380;
+}
+
+.has-scroll-engine .scene--desk {
+  --scene-h: 44%;
+  --scene-max-w: 42vw;
+  --scene-ratio: 300 / 420;
+  right: 6%;
+  aspect-ratio: 420 / 300;
+}
+
+.has-scroll-engine .scene--door {
+  --scene-h: 68%;
+  --scene-max-w: 32vw;
+  --scene-ratio: 400 / 220;
+  right: 12%;
+  aspect-ratio: 220 / 400;
+}
+
+.s-trim { fill: var(--wood-dark); }
+.s-wood { fill: var(--wood); }
+.s-wood-dark { fill: var(--wood-dark); }
+.s-metal { fill: var(--metal); }
+.s-outside { fill: var(--outside); }
+.s-outside-ground { fill: var(--outside-ground); }
+.s-shade { fill: rgba(0, 0, 0, 0.1); }
+.s-mat { fill: var(--wood-dark); opacity: 0.7; }
+.s-panel { fill: rgba(0, 0, 0, 0.06); stroke: var(--wood-dark); stroke-width: 2; }
+.s-screen { fill: color-mix(in srgb, var(--accent) 35%, var(--bg)); }
+.s-mug { fill: var(--accent); }
+.s-mug-handle { fill: none; stroke: var(--accent); stroke-width: 4; }
+.s-lamp-arm { fill: none; stroke: var(--metal); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.s-lamp-shade { fill: var(--wood-dark); }
+.s-lamp-light { fill: var(--lamp); opacity: 0.35; }
+.s-exit { fill: var(--exit); }
+.s-exit-text { fill: #ffffff; font: 700 20px system-ui, sans-serif; letter-spacing: 0.08em; }
+
+/* Frames hang from a nail on a wire. */
+.has-scroll-engine .frames {
+  margin-top: calc(var(--space) * 3);
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: calc(var(--space) * 3);
+  text-align: left;
+}
+
+.has-scroll-engine .frame:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+
+.has-scroll-engine .frame:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.has-scroll-engine .frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 4rem;
+  height: 1.6rem;
+  margin-bottom: 0.6rem;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--muted) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--muted) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat;
+}
+
+.has-scroll-engine .frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--metal);
+}
+
+/* Shelf: three slots on one plank, plus a decorative plank below. */
+.has-scroll-engine .shelf {
+  grid-template-columns: repeat(3, 1fr);
+  box-shadow: 0 0.5rem 0.4rem -0.3rem rgba(0, 0, 0, 0.25);
+}
+
+.has-scroll-engine .shelf-decor {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  height: 6rem;
+  margin-top: calc(var(--space) * 2);
+  padding: 0 1.5rem;
+  border-bottom: 0.75rem solid var(--wood);
+  box-shadow: 0 0.5rem 0.4rem -0.3rem rgba(0, 0, 0, 0.25);
+}
+
+.shelf-decor__gap {
+  flex: 1;
+}
+
+.book {
+  width: 1.3rem;
+  height: 4.2rem;
+  border-radius: 0.15rem 0.15rem 0 0;
+  background: var(--accent);
+}
+
+.book--tall {
+  height: 5rem;
+  background: var(--wood-dark);
+}
+
+.book--lean {
+  transform: rotate(12deg);
+  transform-origin: bottom left;
+  margin-left: 0.6rem;
+  background: var(--metal);
+}
+
+.box {
+  width: 5rem;
+  height: 3rem;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--wood) 55%, var(--paper));
 }
 
 .has-scroll-engine .stop-nav {
