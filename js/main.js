@@ -18,8 +18,10 @@
    * progress. Each stop's position comes from its data-x / data-y attributes,
    * measured in screens.
    *
-   * The engine only runs when motion is welcome and the screen is wide enough;
-   * otherwise the stops stay a normal vertical page (no class, no transforms).
+   * The engine only runs when motion is welcome, the screen is wide and tall
+   * enough, every stop's content fits on one screen, and the page is not
+   * being printed. Otherwise the stops stay a normal vertical page (no class,
+   * no transforms) and <html data-room-fallback="..."> says why.
    */
   function initScrollEngine() {
     var room = document.querySelector("[data-room]");
@@ -32,9 +34,10 @@
 
     var root = document.documentElement;
     var navLinks = Array.prototype.slice.call(room.querySelectorAll(".stop-nav a[href^='#']"));
-    var fallbackQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce), (max-width: 48rem)"
-    );
+    // The room needs motion, a wide enough screen and a tall enough one
+    // (landscape phones are wide but short). Otherwise: a vertical page.
+    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var screenQuery = window.matchMedia("(max-width: 48rem), (max-height: 30rem)");
 
     // Screens of scrolling per move between two stops, and the share of each
     // move spent holding still at either end (so each stop can be read).
@@ -64,8 +67,13 @@
     var active = false;
     var ticking = false;
     var currentIndex = -1;
+    var navIndex = -1;
     var trackTop = 0;
     var trackDistance = 1;
+    var printing = false;
+    // Window size ("WxH") at which some stop's content did not fit the camera.
+    var noFitSize = "";
+    var retryTimer = 0;
 
     function clamp(v, min, max) {
       return Math.min(max, Math.max(min, v));
@@ -75,12 +83,34 @@
       return t * t * (3 - 2 * t);
     }
 
+    function viewportSize() {
+      return window.innerWidth + "x" + window.innerHeight;
+    }
+
     function measure() {
       var vh = window.innerHeight;
       var moves = stops.length - 1;
       room.style.height = Math.round(vh * (1 + moves * SCREENS_PER_MOVE)) + "px";
       trackTop = room.getBoundingClientRect().top + window.pageYOffset;
       trackDistance = Math.max(1, room.offsetHeight - vh);
+    }
+
+    // With the engine on, does every stop's panel fit inside its screen?
+    // offsetWidth/offsetHeight ignore the camera's transform, so this is
+    // safe to call mid-move.
+    function contentFits() {
+      for (var i = 0; i < stops.length; i++) {
+        var stop = stops[i];
+        var panel = stop.querySelector(".stop__panel");
+        if (!panel) continue;
+        var cs = window.getComputedStyle(stop);
+        var availH = stop.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        var availW = stop.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        if (panel.offsetHeight > availH + 1) return false;
+        if (panel.offsetWidth > availW + 1) return false;
+        if (panel.scrollWidth > panel.clientWidth + 1) return false;
+      }
+      return true;
     }
 
     function progress() {
@@ -105,15 +135,28 @@
       };
     }
 
-    function setActive(index) {
-      if (index === currentIndex) return;
-      currentIndex = index;
-      stops.forEach(function (stop, i) {
-        stop.classList.toggle("is-active", i === index);
-      });
-      var id = stops[index].id;
+    // On the vertical page: the last stop whose top has passed a third of
+    // the way down the screen (or the last stop once the page bottoms out,
+    // since it may be too short to reach that line).
+    function pageIndex() {
+      var doc = document.documentElement;
+      if (window.pageYOffset + window.innerHeight >= doc.scrollHeight - 2) {
+        return stops.length - 1;
+      }
+      var line = window.innerHeight / 3;
+      var index = 0;
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i].getBoundingClientRect().top <= line) index = i;
+      }
+      return index;
+    }
+
+    function markNav(index) {
+      if (index === navIndex) return;
+      navIndex = index;
+      var id = index >= 0 ? stops[index].id : "";
       navLinks.forEach(function (link) {
-        if (link.getAttribute("href") === "#" + id) {
+        if (id && link.getAttribute("href") === "#" + id) {
           link.setAttribute("aria-current", "location");
         } else {
           link.removeAttribute("aria-current");
@@ -121,9 +164,21 @@
       });
     }
 
+    function setActive(index) {
+      if (index === currentIndex) return;
+      currentIndex = index;
+      stops.forEach(function (stop, i) {
+        stop.classList.toggle("is-active", i === index);
+      });
+      markNav(index);
+    }
+
     function render() {
       ticking = false;
-      if (!active) return;
+      if (!active) {
+        if (!printing) markNav(pageIndex());
+        return;
+      }
       var p = progress();
       var cam = cameraAt(p);
       world.style.transformOrigin =
@@ -146,8 +201,19 @@
     }
 
     function onResize() {
-      if (!active) return;
-      measure();
+      if (active) {
+        measure();
+        // Content no longer fits this window: switch to the vertical page.
+        if (!contentFits()) {
+          sync();
+          return;
+        }
+      } else if (noFitSize && noFitSize !== viewportSize()) {
+        // The window changed since content last overflowed; try the room
+        // again once resizing settles.
+        window.clearTimeout(retryTimer);
+        retryTimer = window.setTimeout(sync, 150);
+      }
       requestRender();
     }
 
@@ -202,14 +268,6 @@
       active = true;
       root.classList.add("has-scroll-engine");
       measure();
-      window.addEventListener("scroll", requestRender, { passive: true });
-      window.addEventListener("resize", onResize);
-      window.addEventListener("load", onResize);
-      window.addEventListener("hashchange", onHashChange);
-      world.addEventListener("focusin", onFocusIn);
-      navLinks.forEach(function (link) {
-        link.addEventListener("click", onNavClick);
-      });
       render();
     }
 
@@ -221,39 +279,100 @@
       world.style.transform = "";
       world.style.transformOrigin = "";
       root.style.removeProperty("--room-progress");
-      window.removeEventListener("scroll", requestRender);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("load", onResize);
-      window.removeEventListener("hashchange", onHashChange);
-      world.removeEventListener("focusin", onFocusIn);
-      navLinks.forEach(function (link) {
-        link.removeEventListener("click", onNavClick);
-        link.removeAttribute("aria-current");
-      });
       stops.forEach(function (stop) {
         stop.classList.remove("is-active");
       });
       currentIndex = -1;
+      markNav(-1);
     }
 
-    // Switch modes when the screen or motion setting changes, keeping the
-    // visitor at the same stop.
-    function sync() {
-      var keep = currentIndex;
-      if (fallbackQuery.matches) {
-        disable();
-        if (keep >= 0) stops[keep].scrollIntoView({ block: "start" });
-      } else {
-        enable();
-        if (keep >= 0) scrollToStop(keep, false);
+    // Why the vertical page is showing, or "" when the room can be used.
+    function fallbackReason() {
+      if (printing) return "print";
+      if (motionQuery.matches) return "reduced-motion";
+      if (screenQuery.matches) return "small-screen";
+      if (noFitSize && noFitSize === viewportSize()) return "content-too-tall";
+      return "";
+    }
+
+    // The stop the visitor is at, or -1 at the very top of the page. On the
+    // vertical page this is the stop the nav last showed, because by the
+    // time a resize reaches sync() the page has already reflowed.
+    function visitorStop() {
+      if (window.pageYOffset < 1) return -1;
+      if (active) return currentIndex;
+      return navIndex >= 0 ? navIndex : pageIndex();
+    }
+
+    function goToStop(index) {
+      if (active) {
+        scrollToStop(index, false);
+        return;
+      }
+      try {
+        stops[index].scrollIntoView({ block: "start", behavior: "instant" });
+      } catch (e) {
+        stops[index].scrollIntoView(true);
       }
     }
 
-    if (fallbackQuery.addEventListener) {
-      fallbackQuery.addEventListener("change", sync);
-    } else if (fallbackQuery.addListener) {
-      fallbackQuery.addListener(sync);
+    // Pick the room or the vertical page for the current window and
+    // settings, keeping the visitor at the same stop when the mode changes.
+    function sync() {
+      window.clearTimeout(retryTimer);
+      var wasActive = active;
+      var keep = visitorStop();
+      var reason = fallbackReason();
+      if (!reason) {
+        noFitSize = "";
+        enable();
+        if (!contentFits()) {
+          noFitSize = viewportSize();
+          reason = "content-too-tall";
+          disable();
+        }
+      } else {
+        disable();
+      }
+      if (reason) {
+        root.setAttribute("data-room-fallback", reason);
+      } else {
+        root.removeAttribute("data-room-fallback");
+      }
+      if (active !== wasActive && keep >= 0) goToStop(keep);
+      requestRender();
     }
+
+    function onBeforePrint() {
+      printing = true;
+      sync();
+    }
+
+    function onAfterPrint() {
+      printing = false;
+      sync();
+    }
+
+    function watch(query) {
+      if (query.addEventListener) {
+        query.addEventListener("change", sync);
+      } else if (query.addListener) {
+        query.addListener(sync);
+      }
+    }
+
+    window.addEventListener("scroll", requestRender, { passive: true });
+    window.addEventListener("resize", onResize);
+    window.addEventListener("load", onResize);
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("beforeprint", onBeforePrint);
+    window.addEventListener("afterprint", onAfterPrint);
+    world.addEventListener("focusin", onFocusIn);
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", onNavClick);
+    });
+    watch(motionQuery);
+    watch(screenQuery);
 
     sync();
     onHashChange();

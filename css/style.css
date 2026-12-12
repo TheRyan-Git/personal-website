@@ -104,12 +104,13 @@ a {
 
 .stop {
   max-width: var(--max-width);
-  min-height: 80vh;
   margin: 0 auto;
-  padding: calc(var(--space) * 2) var(--space);
+  padding: calc(var(--space) * 2.5) var(--space);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* Keep headings clear of the sticky stop nav on the vertical page. */
+  scroll-margin-top: 3.5rem;
 }
 
 .stop h1 {
@@ -223,6 +224,40 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
+}
+
+.stop-nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/*
+ * Vertical page (no JS, reduced motion, small or short screens, content too
+ * tall for the room, or printing): the same stops as normal sections, with
+ * the stop nav kept at the top of the screen.
+ */
+html:not(.has-scroll-engine) .stop-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.5rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  font-size: 0.9375rem;
+}
+
+html:not(.has-scroll-engine) .stop-nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+/* The entrance still opens the page like a front door. */
+html:not(.has-scroll-engine) #entrance {
+  min-height: 60vh;
+}
+
+html:not(.has-scroll-engine) .stop + .stop {
+  border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
 }
 
 /*
@@ -534,11 +569,6 @@ a {
   text-decoration: none;
 }
 
-.has-scroll-engine .stop-nav a[aria-current] {
-  color: var(--accent);
-  font-weight: 600;
-}
-
 .has-scroll-engine .stop-nav a:hover,
 .has-scroll-engine .stop-nav a:focus-visible {
   color: var(--fg);
@@ -556,5 +586,20 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .skip-link,
+  .stop-nav {
+    display: none !important;
+  }
+
+  html:not(.has-scroll-engine) #entrance {
+    min-height: 0;
+  }
+
+  .stop {
+    break-inside: avoid;
   }
 }
