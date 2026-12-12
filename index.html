@@ -18,8 +18,11 @@
     <!--
       Scroll engine: .room is the scroll track, .camera is the fixed view,
       .world holds the stops. Each stop's place in the room is set with
-      data-x / data-y (in screens). Without JS, with reduced motion or on a
-      narrow screen, the stops show as a normal vertical page.
+      data-x / data-y (in screens). Without JS, with reduced motion, on a
+      narrow or short screen, when a stop's content is too tall for one
+      screen, or when printing, the stops show as a normal vertical page
+      with a sticky stop nav (js/main.js sets data-room-fallback on <html>
+      to say why).
 
       Room layout (seen side-on, like a cut-away of one long wall):
         row 0 (upper wall):            [ wall of frames ] [ engineering shelf ]
