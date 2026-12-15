@@ -11,7 +11,7 @@ Concept: scrolling walks the visitor through a room. Each part of the room is a 
 - [x] Reduced-motion and mobile fallback: with `prefers-reduced-motion` or a narrow screen, show the same sections as a normal vertical page.
 
 ## Content and sections
-- [ ] Entrance section with placeholder name, tagline and a "scroll to enter" cue.
+- [x] Entrance section with placeholder name, tagline and a "scroll to enter" cue.
 - [ ] About section at the desk (placeholder copy; list in the worklog what Ryan needs to write).
 - [ ] Roles and activities wall: cards for UAV Mechanical Design Lead, Team Tiny House, Frando's Catering, football captain, Grounded and Global.
 - [ ] Engineering projects shelf: a project card component plus a `data/projects.json` file the cards render from. Seed it with tj-planner (https://github.com/TheRyan-Git/tj-planner) and placeholders for UAV and Tiny House.

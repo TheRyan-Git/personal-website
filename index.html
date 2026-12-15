@@ -65,10 +65,18 @@
                 <rect class="s-mat" x="30" y="373" width="130" height="7" rx="2"/>
               </svg>
             </div>
-            <div class="stop__panel">
+            <div class="stop__panel entrance">
               <p class="stop__label">Entrance</p>
               <h1 id="entrance-title">[NAME]</h1>
-              <p>[ONE-LINE INTRO]</p>
+              <p class="entrance__tagline">[TAGLINE]</p>
+              <!-- Scroll cue: in the room it walks the camera to the desk;
+                   on the vertical page it is a plain link to the next section. -->
+              <a class="enter-cue" href="#desk">
+                <span class="enter-cue__text">Scroll to enter</span>
+                <svg class="enter-cue__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M8 2v11M3 8.5l5 5 5-5"/>
+                </svg>
+              </a>
             </div>
           </section>
 

@@ -34,6 +34,9 @@
 
     var root = document.documentElement;
     var navLinks = Array.prototype.slice.call(room.querySelectorAll(".stop-nav a[href^='#']"));
+    // Every in-room link to a stop (the nav plus cues such as "Scroll to
+    // enter") moves the camera instead of jumping.
+    var stopLinks = Array.prototype.slice.call(room.querySelectorAll("a[href^='#']"));
     // The room needs motion, a wide enough screen and a tall enough one
     // (landscape phones are wide but short). Otherwise: a vertical page.
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -368,7 +371,7 @@
     window.addEventListener("beforeprint", onBeforePrint);
     window.addEventListener("afterprint", onAfterPrint);
     world.addEventListener("focusin", onFocusIn);
-    navLinks.forEach(function (link) {
+    stopLinks.forEach(function (link) {
       link.addEventListener("click", onNavClick);
     });
     watch(motionQuery);
