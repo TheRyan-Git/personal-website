@@ -208,6 +208,60 @@ a {
   display: none;
 }
 
+/* Entrance: name, tagline and a cue to start walking in. */
+.entrance__tagline {
+  margin: 0 0 calc(var(--space) * 1.5);
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.enter-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enter-cue:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.enter-cue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.enter-cue__arrow {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* In the room the arrow bobs gently, then the cue fades as you walk in. */
+.has-scroll-engine .enter-cue__arrow {
+  animation: enter-cue-bob 1.6s ease-in-out infinite;
+}
+
+.has-scroll-engine .enter-cue {
+  opacity: clamp(0, calc(1 - var(--room-progress, 0) * 10), 1);
+}
+
+@keyframes enter-cue-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
 .stop__label {
   margin: 0 0 0.5rem;
   color: var(--muted);
@@ -587,11 +641,16 @@ html:not(.has-scroll-engine) .stop + .stop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .enter-cue__arrow {
+    animation: none !important;
+  }
 }
 
 @media print {
   .skip-link,
-  .stop-nav {
+  .stop-nav,
+  .enter-cue {
     display: none !important;
   }
 
