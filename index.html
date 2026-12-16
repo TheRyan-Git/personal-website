@@ -106,10 +106,30 @@
                 <rect class="s-wood-dark" x="388" y="210" width="6" height="90"/>
               </svg>
             </div>
-            <div class="stop__panel">
+            <!--
+              About: every [ABOUT ...] placeholder is for Ryan to write.
+              Keep the intro, story and facts to roughly 60-80 words in total
+              so the note fits on one screen in the room on common laptop
+              sizes (measured: ~60 words at a 1366x650 browser window, ~80 at
+              1280x720, ~120 at 1440x800).
+              Longer copy still works: on screens where it no longer fits, the
+              site switches to the vertical page (data-room-fallback=
+              "content-too-tall").
+            -->
+            <div class="stop__panel about">
               <p class="stop__label">Desk</p>
               <h2 id="desk-title">About</h2>
-              <p>[ABOUT TEXT]</p>
+              <p class="about__lead">[ABOUT: ONE-SENTENCE INTRO]</p>
+              <p>[ABOUT: STORY, PARAGRAPH 1]</p>
+              <p>[ABOUT: STORY, PARAGRAPH 2]</p>
+              <dl class="about__facts">
+                <dt>Now</dt>
+                <dd>[WHAT YOU&rsquo;RE WORKING ON NOW]</dd>
+                <dt>Interests</dt>
+                <dd>[INTERESTS]</dd>
+                <dt>Off the clock</dt>
+                <dd>[HOBBIES]</dd>
+              </dl>
             </div>
           </section>
 
