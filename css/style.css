@@ -167,14 +167,44 @@ a {
 }
 
 .frame__title {
-  margin: 0 0 0.25rem;
+  margin: 0;
   font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 .frame p {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Role and years share a line; the years drop below a long role. */
+.frame .frame__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin-top: 0.1rem;
+}
+
+.frame__role {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.frame__years {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.frame .frame__text {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  color: var(--fg);
 }
 
 /* Engineering shelf: each slot sits on a wooden plank. */
@@ -587,12 +617,39 @@ html:not(.has-scroll-engine) .stop + .stop {
 .s-exit { fill: var(--exit); }
 .s-exit-text { fill: #ffffff; font: 700 20px system-ui, sans-serif; letter-spacing: 0.08em; }
 
-/* Frames hang from a nail on a wire. */
+/* Frames hang from a nail on a wire, three to a row on a six-column grid.
+   A short last row is centred under the one above it (works for up to
+   six frames). */
 .has-scroll-engine .frames {
-  margin-top: calc(var(--space) * 3);
-  grid-template-columns: repeat(4, 1fr);
-  row-gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 2.5);
+  grid-template-columns: repeat(6, 1fr);
+  row-gap: calc(var(--space) * 2.5);
   text-align: left;
+}
+
+.has-scroll-engine .frame {
+  grid-column: span 2;
+  padding: 0.75rem 0.9rem;
+  border-width: 0.5rem;
+}
+
+/* The wall is wider than other stops so each frame's line of text wraps
+   less, which keeps two rows of frames within one screen. */
+.has-scroll-engine .roles {
+  max-width: 70rem;
+  /* Bare panel: no card edge to pad, so give the height to the frames. */
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Last row of two: start it half a frame in. */
+.has-scroll-engine .frame:nth-child(3n + 1):nth-last-child(2) {
+  grid-column: 2 / span 2;
+}
+
+/* Last row of one: centre it. */
+.has-scroll-engine .frame:nth-child(3n + 1):last-child {
+  grid-column: 3 / span 2;
 }
 
 .has-scroll-engine .frame:nth-child(odd) {
@@ -609,7 +666,7 @@ html:not(.has-scroll-engine) .stop + .stop {
   left: 50%;
   bottom: 100%;
   width: 4rem;
-  height: 1.6rem;
+  height: 1.2rem;
   margin-bottom: 0.6rem;
   transform: translateX(-50%);
   background:
@@ -621,7 +678,7 @@ html:not(.has-scroll-engine) .stop + .stop {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 2rem);
+  bottom: calc(100% + 1.6rem);
   width: 0.5rem;
   height: 0.5rem;
   transform: translateX(-50%);
