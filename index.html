@@ -135,26 +135,45 @@
 
           <!-- Stop 3: the wall above the desk, hung with frames. -->
           <section class="stop stop--upper" id="wall" data-stop data-x="1" data-y="0" aria-labelledby="wall-title">
-            <div class="stop__panel stop__panel--bare stop__panel--wide">
+            <div class="stop__panel stop__panel--bare stop__panel--wide roles">
               <p class="stop__label">Wall</p>
-              <h2 id="wall-title">Awards and roles</h2>
-              <!-- The "Roles and activities wall" roadmap item fills these frames. -->
+              <h2 id="wall-title">Roles and activities</h2>
+              <!--
+                Roles wall: one framed card per role. Each card has the group
+                (heading), the role, the years and one line about what Ryan
+                did. Every [BRACKETED] value is a placeholder for Ryan.
+                Keep each one-line description to about 12 words so all five
+                frames fit on one screen in the room on common laptop sizes;
+                longer text still works, but smaller windows then get the
+                vertical page (data-room-fallback="content-too-tall").
+                To add a frame (for an award, say), copy one <li> with its
+                lines; the wall re-flows to fit up to six frames.
+              -->
               <ul class="frames">
                 <li class="frame">
                   <h3 class="frame__title">TJHSST UAV</h3>
-                  <p>[ROLE AND DETAILS]</p>
+                  <p class="frame__meta"><span class="frame__role">Mechanical Design Lead</span> <span class="frame__years">[YEARS]</span></p>
+                  <p class="frame__text">[ONE LINE ABOUT WHAT YOU DID]</p>
                 </li>
                 <li class="frame">
                   <h3 class="frame__title">Team Tiny House</h3>
-                  <p>[ROLE AND DETAILS]</p>
+                  <p class="frame__meta"><span class="frame__role">[ROLE]</span> <span class="frame__years">[YEARS]</span></p>
+                  <p class="frame__text">[ONE LINE ABOUT WHAT YOU DID]</p>
                 </li>
                 <li class="frame">
-                  <h3 class="frame__title">Football captain</h3>
-                  <p>[ROLE AND DETAILS]</p>
+                  <h3 class="frame__title">Frando&rsquo;s Catering</h3>
+                  <p class="frame__meta"><span class="frame__role">[ROLE]</span> <span class="frame__years">[YEARS]</span></p>
+                  <p class="frame__text">[ONE LINE ABOUT WHAT YOU DID]</p>
                 </li>
                 <li class="frame">
-                  <h3 class="frame__title">Frando&rsquo;s</h3>
-                  <p>[ROLE AND DETAILS]</p>
+                  <h3 class="frame__title">Football</h3>
+                  <p class="frame__meta"><span class="frame__role">Captain</span> <span class="frame__years">[YEARS]</span></p>
+                  <p class="frame__text">[ONE LINE: TEAM AND WHAT YOU DID]</p>
+                </li>
+                <li class="frame">
+                  <h3 class="frame__title">Grounded and Global</h3>
+                  <p class="frame__meta"><span class="frame__role">[ROLE]</span> <span class="frame__years">[YEARS]</span></p>
+                  <p class="frame__text">[ONE LINE ABOUT WHAT YOU DID]</p>
                 </li>
               </ul>
             </div>
