@@ -218,7 +218,8 @@ a {
 
 .shelf__slot {
   display: flex;
-  align-items: flex-end;
+  /* Cards on one row match heights; the plank lines up underneath. */
+  align-items: stretch;
   justify-content: center;
   min-height: 8rem;
   padding: 0.75rem 0.75rem 0;
@@ -232,6 +233,99 @@ a {
   border-radius: 0.35rem 0.35rem 0 0;
   background: var(--paper);
   text-align: center;
+}
+
+.shelf__item > p {
+  margin: 0;
+}
+
+/* The fallback (no JS, or data/projects.json not loaded) spans the shelf. */
+.shelf__slot--fallback {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+/* Project card: a box standing on the shelf, sized by its content. */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem 1rem;
+  text-align: left;
+}
+
+/* Fixed shape, so a photo arriving late doesn't change the card's height. */
+.project__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--muted) 15%, var(--paper));
+}
+
+.project__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.project p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.project .project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  color: var(--muted);
+}
+
+.project__role {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.project__years {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.project__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+.project__tags li {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+/* Links sit at the bottom of the card, so cards on one plank line up. */
+.project .project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  font-weight: 600;
+}
+
+.project__links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .shelf-decor {
@@ -690,6 +784,35 @@ html:not(.has-scroll-engine) .stop + .stop {
 .has-scroll-engine .shelf {
   grid-template-columns: repeat(3, 1fr);
   box-shadow: 0 0.5rem 0.4rem -0.3rem rgba(0, 0, 0, 0.25);
+}
+
+.has-scroll-engine .shelf__slot {
+  min-height: 0;
+  padding-top: 0;
+}
+
+/* Bare panel: no card edge to pad, so give the height to the shelf. */
+.has-scroll-engine .projects {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.has-scroll-engine .projects .shelf-decor {
+  margin-top: calc(var(--space) * 1.5);
+}
+
+/* A second row of projects takes the decorative plank's place. */
+.has-scroll-engine .shelf[data-project-count]:not([data-project-count="1"]):not([data-project-count="2"]):not([data-project-count="3"]) {
+  row-gap: calc(var(--space) * 1.25);
+}
+
+.has-scroll-engine .shelf[data-project-count]:not([data-project-count="1"]):not([data-project-count="2"]):not([data-project-count="3"]) + template + .shelf-decor {
+  display: none;
+}
+
+/* In the room, photos are a short strip so three cards stay on one screen. */
+.has-scroll-engine .project__image {
+  aspect-ratio: 3 / 1;
 }
 
 .has-scroll-engine .shelf-decor {

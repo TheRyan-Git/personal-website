@@ -1,0 +1,33 @@
+{
+  "projects": [
+    {
+      "title": "tj-planner",
+      "role": "[ROLE]",
+      "years": "[YEARS]",
+      "summary": "[ONE LINE: WHAT TJ-PLANNER DOES]",
+      "tags": ["[TOOL OR LANGUAGE]", "[TOOL OR LANGUAGE]"],
+      "image": null,
+      "links": [
+        { "label": "Code", "url": "https://github.com/TheRyan-Git/tj-planner" }
+      ]
+    },
+    {
+      "title": "TJHSST UAV",
+      "role": "Mechanical Design Lead",
+      "years": "[YEARS]",
+      "summary": "[ONE LINE: WHAT YOU DESIGNED OR BUILT]",
+      "tags": ["[TOOL OR SKILL]", "[TOOL OR SKILL]"],
+      "image": null,
+      "links": []
+    },
+    {
+      "title": "Team Tiny House",
+      "role": "[ROLE]",
+      "years": "[YEARS]",
+      "summary": "[ONE LINE: WHAT YOU DESIGNED OR BUILT]",
+      "tags": ["[TOOL OR SKILL]", "[TOOL OR SKILL]"],
+      "image": null,
+      "links": []
+    }
+  ]
+}
