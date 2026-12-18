@@ -8,6 +8,119 @@
   }
 
   initScrollEngine();
+  initProjects();
+
+  /*
+   * Engineering shelf.
+   *
+   * Reads data/projects.json and renders one card per project from the
+   * <template data-project-template> in index.html. Until (or unless) that
+   * works, the list keeps its fallback item, a link to GitHub. All text goes
+   * in with textContent, and only http(s) and relative links are used.
+   * Once the cards are in, a "room:contentchange" event asks the scroll
+   * engine to check that the shelf still fits on one screen.
+   */
+  function initProjects() {
+    var list = document.querySelector("[data-projects]");
+    var template = document.querySelector("template[data-project-template]");
+    if (!list || !template || !template.content || !window.fetch) return;
+
+    function text(value) {
+      return typeof value === "string" ? value.trim() : "";
+    }
+
+    function safeUrl(value) {
+      var url = text(value);
+      if (!url) return "";
+      // Relative paths are fine; absolute URLs must be http(s).
+      if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:\/\//i.test(url)) return "";
+      return url;
+    }
+
+    function fill(el, value) {
+      var t = text(value);
+      if (el) el.textContent = t;
+      return t;
+    }
+
+    function card(project, index) {
+      var node = template.content.firstElementChild.cloneNode(true);
+      var article = node.querySelector(".project");
+      var title = node.querySelector(".project__title");
+      var titleId = "project-" + (index + 1) + "-title";
+      fill(title, project.title);
+      title.id = titleId;
+      article.setAttribute("aria-labelledby", titleId);
+
+      var role = fill(node.querySelector(".project__role"), project.role);
+      var years = fill(node.querySelector(".project__years"), project.years);
+      if (!role && !years) node.querySelector(".project__meta").remove();
+
+      if (!fill(node.querySelector(".project__summary"), project.summary)) {
+        node.querySelector(".project__summary").remove();
+      }
+
+      var img = node.querySelector(".project__image");
+      var image = project.image;
+      var src = image && typeof image === "object" ? safeUrl(image.src) : "";
+      if (src) {
+        img.src = src;
+        img.alt = text(image.alt);
+        img.hidden = false;
+      } else {
+        img.remove();
+      }
+
+      var tagList = node.querySelector(".project__tags");
+      (Array.isArray(project.tags) ? project.tags : []).forEach(function (tag) {
+        var t = text(tag);
+        if (!t) return;
+        var li = document.createElement("li");
+        li.textContent = t;
+        tagList.appendChild(li);
+      });
+      if (!tagList.children.length) tagList.remove();
+
+      var linkBox = node.querySelector(".project__links");
+      (Array.isArray(project.links) ? project.links : []).forEach(function (link) {
+        if (!link || typeof link !== "object") return;
+        var href = safeUrl(link.url);
+        var label = text(link.label) || href;
+        if (!href) return;
+        var a = document.createElement("a");
+        a.href = href;
+        a.textContent = label;
+        // Name the project too, so "Code" makes sense out of context.
+        a.setAttribute("aria-label", label + ": " + text(project.title));
+        linkBox.appendChild(a);
+      });
+      if (!linkBox.children.length) linkBox.remove();
+
+      return node;
+    }
+
+    window.fetch("data/projects.json", { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        var projects = (data && Array.isArray(data.projects) ? data.projects : [])
+          .filter(function (p) { return p && typeof p === "object" && text(p.title); });
+        if (!projects.length) return;
+        var frag = document.createDocumentFragment();
+        projects.forEach(function (project, i) {
+          frag.appendChild(card(project, i));
+        });
+        list.textContent = "";
+        list.appendChild(frag);
+        list.setAttribute("data-project-count", String(projects.length));
+        document.dispatchEvent(new CustomEvent("room:contentchange"));
+      })
+      .catch(function () {
+        // Keep the GitHub fallback; nothing else to do.
+      });
+  }
 
   /*
    * Scroll engine.
@@ -220,6 +333,24 @@
       requestRender();
     }
 
+    // A stop's content changed after load (the shelf rendering its cards,
+    // images arriving): check the fit again for this window.
+    function onContentChange() {
+      if (active) {
+        measure();
+        if (!contentFits()) {
+          sync();
+          return;
+        }
+      } else if (noFitSize) {
+        // The old content didn't fit; the new content might.
+        noFitSize = "";
+        sync();
+        return;
+      }
+      requestRender();
+    }
+
     function scrollToStop(index, smooth) {
       var moves = stops.length - 1;
       var top = trackTop + (moves ? index / moves : 0) * trackDistance;
@@ -371,6 +502,11 @@
     window.addEventListener("beforeprint", onBeforePrint);
     window.addEventListener("afterprint", onAfterPrint);
     world.addEventListener("focusin", onFocusIn);
+    document.addEventListener("room:contentchange", onContentChange);
+    // A project photo that loads late can make the shelf taller.
+    world.addEventListener("load", function (event) {
+      if (event.target && event.target.tagName === "IMG") onContentChange();
+    }, true);
     stopLinks.forEach(function (link) {
       link.addEventListener("click", onNavClick);
     });

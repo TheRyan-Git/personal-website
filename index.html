@@ -181,15 +181,40 @@
 
           <!-- Stop 4: the engineering shelf, mounted high on the wall. -->
           <section class="stop stop--upper" id="shelf" data-stop data-x="2" data-y="0" aria-labelledby="shelf-title">
-            <div class="stop__panel stop__panel--bare stop__panel--wide">
+            <div class="stop__panel stop__panel--bare stop__panel--wide projects">
               <p class="stop__label">Engineering shelf</p>
               <h2 id="shelf-title">Projects</h2>
-              <!-- The "Engineering projects shelf" roadmap item renders cards here from data/projects.json. -->
+              <!--
+                Projects shelf: js/main.js reads data/projects.json and fills
+                this list with one card per project, cloned from the
+                <template> below. Edit projects in data/projects.json, not
+                here (data/README.md lists the fields).
+                The <li> already in the list shows when JavaScript is off or
+                the file can't be loaded (for example when index.html is
+                opened straight from disk instead of over http).
+                Three projects fill one plank in the room; with four to six
+                the shelf grows a second row of cards and drops the
+                decorative plank.
+              -->
               <ul class="shelf" data-projects>
-                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
-                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
-                <li class="shelf__slot"><div class="shelf__item">[PROJECT]</div></li>
+                <li class="shelf__slot shelf__slot--fallback">
+                  <div class="shelf__item">
+                    <p>Projects are on <a href="https://github.com/TheRyan-Git">GitHub</a>.</p>
+                  </div>
+                </li>
               </ul>
+              <template data-project-template>
+                <li class="shelf__slot">
+                  <article class="shelf__item project">
+                    <img class="project__image" src="" alt="" loading="lazy" decoding="async" hidden>
+                    <h3 class="project__title"></h3>
+                    <p class="project__meta"><span class="project__role"></span> <span class="project__years"></span></p>
+                    <p class="project__summary"></p>
+                    <ul class="project__tags" aria-label="Tools and skills"></ul>
+                    <p class="project__links"></p>
+                  </article>
+                </li>
+              </template>
               <div class="shelf-decor" aria-hidden="true">
                 <span class="book"></span><span class="book book--tall"></span><span class="book book--lean"></span>
                 <span class="shelf-decor__gap"></span>
