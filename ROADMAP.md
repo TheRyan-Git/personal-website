@@ -15,7 +15,7 @@ Concept: scrolling walks the visitor through a room. Each part of the room is a 
 - [x] About section at the desk (placeholder copy; list in the worklog what Ryan needs to write).
 - [x] Roles and activities wall: cards for UAV Mechanical Design Lead, Team Tiny House, Frando's Catering, football captain, Grounded and Global.
 - [x] Engineering projects shelf: a project card component plus a `data/projects.json` file the cards render from. Seed it with tj-planner (https://github.com/TheRyan-Git/tj-planner) and placeholders for UAV and Tiny House.
-- [ ] Contact section: email and GitHub/LinkedIn link placeholders.
+- [x] Contact section: email and GitHub/LinkedIn link placeholders.
 
 ## Polish
 - [ ] Visual style pass: one type pairing, one accent color, consistent spacing.

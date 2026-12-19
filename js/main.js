@@ -7,8 +7,65 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // Contact runs first: it can change the door's layout, which the scroll
+  // engine measures when it decides between the room and the vertical page.
+  initContact();
   initScrollEngine();
   initProjects();
+
+  /*
+   * Contact (door out).
+   *
+   * A contact link whose href still holds a [PLACEHOLDER] is turned into
+   * plain text, so an unfilled row is never a broken link. Once the email is
+   * a real mailto: address, a "Copy" button appears beside it (only where the
+   * browser allows copying), for visitors without a mail app set up.
+   */
+  function initContact() {
+    var links = document.querySelectorAll("[data-contact-link]");
+    Array.prototype.forEach.call(links, function (link) {
+      if (/[\[\]]/.test(link.getAttribute("href") || "")) {
+        link.removeAttribute("href");
+        link.classList.add("contact__link--placeholder");
+      }
+    });
+
+    var button = document.querySelector("[data-copy-email]");
+    var status = document.querySelector("[data-copy-status]");
+    if (!button) return;
+    var link = button.parentNode.querySelector("[data-contact-link]");
+    var href = link ? link.getAttribute("href") || "" : "";
+    var address = href.replace(/^mailto:/i, "").split("?")[0];
+    try {
+      address = decodeURIComponent(address);
+    } catch (e) {
+      // Keep it as written.
+    }
+    var canCopy = window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText;
+    if (!/^mailto:/i.test(href) || !/^[^\s@]+@[^\s@]+$/.test(address) || !canCopy) return;
+
+    var label = button.textContent;
+    var resetTimer = 0;
+    function report(buttonText, message) {
+      button.textContent = buttonText;
+      if (status) status.textContent = message;
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        button.textContent = label;
+        if (status) status.textContent = "";
+      }, 4000);
+    }
+
+    button.setAttribute("aria-label", "Copy email address");
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(address).then(function () {
+        report("Copied", "Email address copied.");
+      }, function () {
+        report(label, "Couldn\u2019t copy. The address is " + address + ".");
+      });
+    });
+  }
 
   /*
    * Engineering shelf.

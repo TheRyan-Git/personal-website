@@ -240,10 +240,59 @@
                 <rect class="s-lamp-light" x="40" y="395" width="140" height="5"/>
               </svg>
             </div>
-            <div class="stop__panel">
+            <!--
+              Contact: one row per way to reach Ryan. To fill in a row, replace
+              the [BRACKETED] text in BOTH the href and the visible value, e.g.
+                href="mailto:name@example.com" ... >name@example.com<
+              A row whose href still contains [ or ] is shown as plain text
+              (not a link) by js/main.js, so an unfilled placeholder is never
+              a broken link. To drop a row, delete its <li>; to add one (a
+              portfolio, say), copy an <li> and change the label, href, value
+              and icon.
+              The "Copy" button appears next to the email once it is a real
+              address and the browser allows copying.
+              Keep the invitation line to about 25 words so the door fits on
+              one screen in the room on small laptops.
+            -->
+            <div class="stop__panel contact">
               <p class="stop__label">Door out</p>
               <h2 id="door-title">Contact</h2>
-              <p>[CONTACT PLACEHOLDER]</p>
+              <p class="contact__lead">[CONTACT: ONE-LINE INVITATION, E.G. WHAT YOU&rsquo;D LIKE TO HEAR ABOUT]</p>
+              <ul class="contact__list">
+                <li class="contact__item">
+                  <a class="contact__link" href="mailto:[EMAIL]" data-contact-link>
+                    <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+                      <path d="M3.5 7l8.5 6.5L20.5 7"/>
+                    </svg>
+                    <span class="contact__label">Email</span>
+                    <span class="contact__value" data-contact-email>[EMAIL]</span>
+                  </a>
+                  <button class="contact__copy" type="button" data-copy-email hidden>Copy</button>
+                </li>
+                <li class="contact__item">
+                  <a class="contact__link" href="https://github.com/TheRyan-Git" data-contact-link>
+                    <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/>
+                    </svg>
+                    <span class="contact__label">GitHub</span>
+                    <span class="contact__value">github.com/TheRyan-Git</span>
+                  </a>
+                </li>
+                <li class="contact__item">
+                  <a class="contact__link" href="[LINKEDIN URL]" data-contact-link>
+                    <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3" y="7.5" width="18" height="12" rx="2"/>
+                      <path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/>
+                    </svg>
+                    <span class="contact__label">LinkedIn</span>
+                    <span class="contact__value">[LINKEDIN URL]</span>
+                  </a>
+                </li>
+              </ul>
+              <p class="contact__status" role="status" aria-live="polite" data-copy-status></p>
+              <!-- In the room this walks the camera back to the doorway. -->
+              <a class="contact__back" href="#entrance">Back to the entrance</a>
             </div>
           </section>
         </div>
