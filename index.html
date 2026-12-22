@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[NAME] — Personal Website</title>
   <meta name="description" content="[ONE-LINE DESCRIPTION]">
+  <!-- Type pairing: Fraunces for headings, Inter for text (Latin subset,
+       only the weights the site uses). font-display: swap, so text shows in
+       the fallback fonts until these arrive. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.9/latin-600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/latin-400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/latin-600.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -71,7 +78,7 @@
               <p class="entrance__tagline">[TAGLINE]</p>
               <!-- Scroll cue: in the room it walks the camera to the desk;
                    on the vertical page it is a plain link to the next section. -->
-              <a class="enter-cue" href="#desk">
+              <a class="enter-cue pill" href="#desk">
                 <span class="enter-cue__text">Scroll to enter</span>
                 <svg class="enter-cue__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <path d="M8 2v11M3 8.5l5 5 5-5"/>
@@ -268,7 +275,7 @@
                     <span class="contact__label">Email</span>
                     <span class="contact__value" data-contact-email>[EMAIL]</span>
                   </a>
-                  <button class="contact__copy" type="button" data-copy-email hidden>Copy</button>
+                  <button class="contact__copy pill" type="button" data-copy-email hidden>Copy</button>
                 </li>
                 <li class="contact__item">
                   <a class="contact__link" href="https://github.com/TheRyan-Git" data-contact-link>

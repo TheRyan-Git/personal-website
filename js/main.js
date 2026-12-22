@@ -12,6 +12,22 @@
   initContact();
   initScrollEngine();
   initProjects();
+  watchFonts();
+
+  /*
+   * Web fonts (Fraunces and Inter, see index.html) arrive after the first
+   * layout and change the size of the text. When they do, the scroll engine
+   * checks again that every stop still fits on one screen.
+   */
+  function watchFonts() {
+    var fonts = document.fonts;
+    if (!fonts) return;
+    function changed() {
+      document.dispatchEvent(new CustomEvent("room:contentchange"));
+    }
+    if (fonts.addEventListener) fonts.addEventListener("loadingdone", changed);
+    if (fonts.ready && fonts.ready.then) fonts.ready.then(changed);
+  }
 
   /*
    * Contact (door out).
