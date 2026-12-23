@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[NAME] — Personal Website</title>
   <meta name="description" content="[ONE-LINE DESCRIPTION]">
+  <!-- Placeholder icon: stops the browser requesting /favicon.ico (a 404
+       and a console error). The SEO pass replaces it with a real icon. -->
+  <link rel="icon" href="data:,">
   <!-- Type pairing: Fraunces for headings, Inter for text (Latin subset,
-       only the weights the site uses). font-display: swap, so text shows in
-       the fallback fonts until these arrive. -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.9/latin-600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/latin-400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/latin-600.css">
+       only the weights the site uses). The @font-face rules are at the top
+       of css/style.css; these preloads start the three font downloads
+       straight away, in parallel with the stylesheet, so they usually arrive
+       before the first paint. All three are used on the first screen.
+       If you change a font, change its URL here AND in css/style.css. -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.9/files/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/files/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/files/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>

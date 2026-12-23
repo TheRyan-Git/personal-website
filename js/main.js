@@ -22,8 +22,15 @@
   function watchFonts() {
     var fonts = document.fonts;
     if (!fonts) return;
+    // "loadingdone" and fonts.ready often fire together; check once per frame.
+    var pending = false;
     function changed() {
-      document.dispatchEvent(new CustomEvent("room:contentchange"));
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () {
+        pending = false;
+        document.dispatchEvent(new CustomEvent("room:contentchange"));
+      });
     }
     if (fonts.addEventListener) fonts.addEventListener("loadingdone", changed);
     if (fonts.ready && fonts.ready.then) fonts.ready.then(changed);
@@ -219,6 +226,11 @@
     if (!camera || !world || stops.length === 0) return;
 
     var root = document.documentElement;
+    // The scroll cue fades with --room-progress. It is set on the cue alone:
+    // a custom property changed on <html> every frame would make the browser
+    // restyle the whole page on every frame of scrolling.
+    var cue = room.querySelector(".enter-cue");
+    var cueProgress = "";
     var navLinks = Array.prototype.slice.call(room.querySelectorAll(".stop-nav a[href^='#']"));
     // Every in-room link to a stop (the nav plus cues such as "Scroll to
     // enter") moves the camera instead of jumping.
@@ -263,6 +275,8 @@
     // Window size ("WxH") at which some stop's content did not fit the camera.
     var noFitSize = "";
     var retryTimer = 0;
+    // Whether sync() has run once.
+    var synced = false;
 
     function clamp(v, min, max) {
       return Math.min(max, Math.max(min, v));
@@ -368,6 +382,10 @@
         if (!printing) markNav(pageIndex());
         return;
       }
+      // Reads first, then writes, so nothing forces an extra layout.
+      // Focus can scroll the clipped camera itself; keep it pinned.
+      if (camera.scrollLeft !== 0) camera.scrollLeft = 0;
+      if (camera.scrollTop !== 0) camera.scrollTop = 0;
       var p = progress();
       var cam = cameraAt(p);
       world.style.transformOrigin =
@@ -375,10 +393,12 @@
       world.style.transform =
         "translate3d(" + -cam.x * 100 + "%, " + -cam.y * 100 + "%, 0) " +
         "scale(" + cam.scale.toFixed(4) + ")";
-      // Focus can scroll the clipped camera itself; keep it pinned.
-      camera.scrollLeft = 0;
-      camera.scrollTop = 0;
-      root.style.setProperty("--room-progress", p.toFixed(4));
+      // The cue is fully faded by 10% of the way in; stop updating it there.
+      var cp = Math.min(p, 0.1).toFixed(4);
+      if (cue && cp !== cueProgress) {
+        cueProgress = cp;
+        cue.style.setProperty("--room-progress", cp);
+      }
       setActive(cam.index);
     }
 
@@ -485,7 +505,8 @@
       room.style.height = "";
       world.style.transform = "";
       world.style.transformOrigin = "";
-      root.style.removeProperty("--room-progress");
+      if (cue) cue.style.removeProperty("--room-progress");
+      cueProgress = "";
       stops.forEach(function (stop) {
         stop.classList.remove("is-active");
       });
@@ -528,8 +549,13 @@
     function sync() {
       window.clearTimeout(retryTimer);
       var wasActive = active;
-      var keep = visitorStop();
       var reason = fallbackReason();
+      // Where the visitor is only matters if the mode might change. Skip it
+      // (it needs a layout) on the first run, when the page has not been
+      // scrolled yet and the hash is handled after sync(), and when staying
+      // on the vertical page.
+      var keep = synced && (active || !reason) ? visitorStop() : -1;
+      synced = true;
       if (!reason) {
         noFitSize = "";
         enable();

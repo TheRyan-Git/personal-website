@@ -19,7 +19,7 @@ Concept: scrolling walks the visitor through a room. Each part of the room is a 
 
 ## Polish
 - [x] Visual style pass: one type pairing, one accent color, consistent spacing.
-- [ ] Performance pass: lazy-load images, keep total JS small, Lighthouse score noted in the PR.
+- [x] Performance pass: lazy-load images, keep total JS small, Lighthouse score noted in the PR.
 - [ ] SEO and sharing: title, description, Open Graph tags, favicon.
 - [ ] Accessibility pass: headings in order, alt text, keyboard focus, color contrast.
 - [ ] GitHub Pages deploy notes in README (Settings > Pages > Deploy from branch `main`, root).
