@@ -2,8 +2,9 @@
  * Site styles.
  *
  * Visual system (change these tokens, not individual rules):
- * - Type pairing: Fraunces (headings) and Inter (everything else), loaded
- *   from jsDelivr in index.html. Fraunces 600, Inter 400 and 600 only.
+ * - Type pairing: Fraunces (headings) and Inter (everything else), from
+ *   jsDelivr (@font-face below, preloaded in index.html). Fraunces 600,
+ *   Inter 400 and 600 only.
  * - One accent colour, --accent, used for links, roles, buttons and the
  *   accent touches in the drawings (mug, books, exit sign). Everything else
  *   is warm neutrals and the room's wood and wall tones.
@@ -12,6 +13,37 @@
  * Measurements inside the drawings (frame borders, plank thickness, nails,
  * tape) are part of the pictures, not the spacing system, and stay as is.
  */
+
+/*
+ * Web fonts, straight from jsDelivr (the same files @fontsource's CSS points
+ * at). Declaring them here instead of linking three @fontsource stylesheets
+ * saves three render-blocking requests to another server before the first
+ * paint. index.html preloads the same three URLs; keep the two in step.
+ * font-display: swap shows text in the fallback fonts until these arrive.
+ */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.9/files/fraunces-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/files/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/files/inter-latin-600-normal.woff2") format("woff2");
+}
 
 :root {
   /* Type */
