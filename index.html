@@ -3,11 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Search and sharing. To fill in, replace the placeholders in EVERY line
+    below that has them:
+      [NAME]                 your name, as you want it in search results
+      [ONE-LINE DESCRIPTION] one sentence, about 120-155 characters, the
+                             same in both description lines
+    The site address below is the default GitHub Pages one for this repo.
+    If you move the site to your own domain, change it here (canonical,
+    og:url, og:image) and in sitemap.xml.
+    The share image is images/og-image.png (images/README.md says how to
+    change it). It has no text: previews show the title and description.
+  -->
   <title>[NAME] — Personal Website</title>
   <meta name="description" content="[ONE-LINE DESCRIPTION]">
-  <!-- Placeholder icon: stops the browser requesting /favicon.ico (a 404
-       and a console error). The SEO pass replaces it with a real icon. -->
-  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://theryan-git.github.io/personal-website/">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="[NAME]">
+  <meta property="og:title" content="[NAME] — Personal Website">
+  <meta property="og:description" content="[ONE-LINE DESCRIPTION]">
+  <meta property="og:url" content="https://theryan-git.github.io/personal-website/">
+  <meta property="og:image" content="https://theryan-git.github.io/personal-website/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrated room: a doorway, a desk under framed pictures, a shelf of books and a door out.">
+  <meta property="og:locale" content="en_US">
+  <!-- X/Twitter reads the og: tags above; this asks for the large picture. -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icons: the SVG for modern browsers, a PNG for the rest, and the home
+       screen icon for iPhone and iPad. All made from favicon.svg. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Type pairing: Fraunces for headings, Inter for text (Latin subset,
        only the weights the site uses). The @font-face rules are at the top
        of css/style.css; these preloads start the three font downloads

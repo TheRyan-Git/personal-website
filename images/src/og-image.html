@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  Source for images/og-image.png, the picture shown when the site's link is
+  shared (Open Graph / social preview). It is the room, drawn with the same
+  shapes and colours as index.html, with no text, so no placeholder ever
+  appears in a preview. Link previews show the page title and description
+  next to it.
+
+  To re-make the PNG after changing this file: open it in Chrome, open
+  DevTools, turn on the device toolbar, set the size to 1200 x 630, then use
+  the "..." menu > "Capture screenshot" and save it over images/og-image.png.
+  Or replace og-image.png with any 1200 x 630 PNG or JPEG (under ~300 KB).
+  This file is not linked from the site.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share image source</title>
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    --wall: #efe9df; --floor: #c9a77c; --baseboard: #fbf8f2; --ceiling: #e2dacd;
+    --wood: #a5774a; --wood-dark: #6b4828; --metal: #8b9097; --paper: #fffdf8;
+    --outside: #d4e6f3; --outside-ground: #b9d3a5; --lamp: #ffd98a; --accent: #a3431f; --bg: #fafaf7;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(80, 60, 30, 0.035) 46px 50px),
+      var(--wall);
+    position: relative;
+  }
+  .ceiling { position: absolute; inset: 0 0 auto; height: 34px; background: var(--ceiling); box-shadow: 0 2px 0 rgba(0,0,0,.04); }
+  .floor {
+    position: absolute; inset: auto 0 0; height: 118px;
+    background: repeating-linear-gradient(90deg, transparent 0 118px, rgba(60, 40, 20, 0.12) 118px 120px), var(--floor);
+    border-top: 12px solid var(--baseboard);
+  }
+  svg { position: absolute; }
+  .s-trim { fill: var(--wood-dark); }
+  .s-wood { fill: var(--wood); }
+  .s-wood-dark { fill: var(--wood-dark); }
+  .s-metal { fill: var(--metal); }
+  .s-outside { fill: var(--outside); }
+  .s-outside-ground { fill: var(--outside-ground); }
+  .s-shade { fill: rgba(0, 0, 0, 0.1); }
+  .s-mat { fill: var(--wood-dark); opacity: 0.7; }
+  .s-panel { fill: rgba(0, 0, 0, 0.06); stroke: var(--wood-dark); stroke-width: 2; }
+  .s-screen { fill: #d8e6ef; }
+  .s-mug { fill: var(--accent); }
+  .s-mug-handle { fill: none; stroke: var(--accent); stroke-width: 4; }
+  .s-lamp-arm { fill: none; stroke: var(--metal); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .s-lamp-shade { fill: var(--wood-dark); }
+  .s-lamp-light { fill: var(--lamp); opacity: 0.35; }
+  .s-exit { fill: var(--accent); }
+  .s-frame { fill: var(--paper); stroke: var(--wood-dark); stroke-width: 5; }
+  .s-frame-line { fill: rgba(0, 0, 0, 0.12); }
+  .s-frame-accent { fill: var(--accent); }
+  .s-wire { fill: none; stroke: var(--wood-dark); stroke-width: 1.5; }
+</style>
+</head>
+<body>
+  <div class="ceiling"></div>
+  <div class="floor"></div>
+
+  <!-- Doorway in (left), standing on the floor. -->
+  <svg style="left: 40px; bottom: 118px; width: 176px; height: 304px;" viewBox="0 0 220 380">
+    <rect class="s-trim" x="10" y="10" width="170" height="370"/>
+    <rect class="s-outside" x="24" y="24" width="142" height="356"/>
+    <rect class="s-outside-ground" x="24" y="318" width="142" height="62"/>
+    <polygon class="s-wood" points="166,24 214,6 214,374 166,380"/>
+    <polygon class="s-shade" points="176,60 204,50 204,190 176,196"/>
+    <polygon class="s-shade" points="176,214 204,210 204,350 176,356"/>
+    <circle class="s-metal" cx="206" cy="200" r="5"/>
+    <rect class="s-mat" x="30" y="373" width="130" height="7" rx="2"/>
+  </svg>
+
+  <!-- Frames on the wall above the desk. -->
+  <svg style="left: 290px; top: 70px; width: 400px; height: 210px;" viewBox="0 0 400 210">
+    <g>
+      <path class="s-wire" d="M60 4 L20 30 M60 4 L100 30"/>
+      <rect class="s-frame" x="12" y="30" width="96" height="70" rx="3"/>
+      <rect class="s-frame-accent" x="26" y="44" width="40" height="6" rx="3"/>
+      <rect class="s-frame-line" x="26" y="58" width="66" height="5" rx="2.5"/>
+      <rect class="s-frame-line" x="26" y="70" width="52" height="5" rx="2.5"/>
+    </g>
+    <g>
+      <path class="s-wire" d="M200 4 L160 30 M200 4 L240 30"/>
+      <rect class="s-frame" x="152" y="30" width="96" height="70" rx="3"/>
+      <rect class="s-frame-accent" x="166" y="44" width="40" height="6" rx="3"/>
+      <rect class="s-frame-line" x="166" y="58" width="66" height="5" rx="2.5"/>
+      <rect class="s-frame-line" x="166" y="70" width="52" height="5" rx="2.5"/>
+    </g>
+    <g>
+      <path class="s-wire" d="M340 4 L300 30 M340 4 L380 30"/>
+      <rect class="s-frame" x="292" y="30" width="96" height="70" rx="3"/>
+      <rect class="s-frame-accent" x="306" y="44" width="40" height="6" rx="3"/>
+      <rect class="s-frame-line" x="306" y="58" width="66" height="5" rx="2.5"/>
+      <rect class="s-frame-line" x="306" y="70" width="52" height="5" rx="2.5"/>
+    </g>
+    <g>
+      <path class="s-wire" d="M130 110 L90 136 M130 110 L170 136"/>
+      <rect class="s-frame" x="82" y="136" width="96" height="70" rx="3"/>
+      <rect class="s-frame-accent" x="96" y="150" width="40" height="6" rx="3"/>
+      <rect class="s-frame-line" x="96" y="164" width="66" height="5" rx="2.5"/>
+      <rect class="s-frame-line" x="96" y="176" width="52" height="5" rx="2.5"/>
+    </g>
+    <g>
+      <path class="s-wire" d="M270 110 L230 136 M270 110 L310 136"/>
+      <rect class="s-frame" x="222" y="136" width="96" height="70" rx="3"/>
+      <rect class="s-frame-accent" x="236" y="150" width="40" height="6" rx="3"/>
+      <rect class="s-frame-line" x="236" y="164" width="66" height="5" rx="2.5"/>
+      <rect class="s-frame-line" x="236" y="176" width="52" height="5" rx="2.5"/>
+    </g>
+  </svg>
+
+  <!-- Desk, standing on the floor. -->
+  <svg style="left: 270px; bottom: 118px; width: 420px; height: 300px;" viewBox="0 0 420 300">
+    <polygon class="s-lamp-light" points="262,92 300,92 330,170 226,170"/>
+    <rect class="s-wood" x="20" y="170" width="300" height="14" rx="2"/>
+    <rect class="s-wood-dark" x="34" y="184" width="12" height="116"/>
+    <rect class="s-wood" x="222" y="184" width="90" height="116"/>
+    <rect class="s-panel" x="230" y="196" width="74" height="40" rx="2"/>
+    <rect class="s-panel" x="230" y="246" width="74" height="44" rx="2"/>
+    <circle class="s-metal" cx="267" cy="216" r="3.5"/>
+    <circle class="s-metal" cx="267" cy="268" r="3.5"/>
+    <rect class="s-metal" x="100" y="100" width="90" height="64" rx="4"/>
+    <rect class="s-screen" x="106" y="106" width="78" height="52" rx="2"/>
+    <rect class="s-metal" x="86" y="164" width="118" height="6" rx="2"/>
+    <rect class="s-mug" x="52" y="146" width="20" height="24" rx="3"/>
+    <path class="s-mug-handle" d="M72 152 q10 0 10 8 q0 8 -10 8"/>
+    <ellipse class="s-metal" cx="282" cy="167" rx="22" ry="4"/>
+    <path class="s-lamp-arm" d="M282 166 L262 126 L284 94"/>
+    <polygon class="s-lamp-shade" points="268,96 296,84 306,100 280,110"/>
+    <rect class="s-wood-dark" x="336" y="200" width="64" height="10" rx="3"/>
+    <rect class="s-wood-dark" x="392" y="116" width="10" height="94" rx="3"/>
+    <rect class="s-wood-dark" x="342" y="210" width="6" height="90"/>
+    <rect class="s-wood-dark" x="388" y="210" width="6" height="90"/>
+  </svg>
+
+  <!-- Engineering shelf, high on the wall. -->
+  <svg style="left: 712px; top: 92px; width: 240px; height: 120px;" viewBox="0 0 240 120">
+    <rect class="s-wood" x="22" y="12" width="20" height="88" rx="2"/>
+    <rect class="s-wood-dark" x="44" y="0" width="16" height="100" rx="2"/>
+    <rect class="s-frame-accent" x="62" y="20" width="18" height="80" rx="2" transform="rotate(10 71 100)"/>
+    <rect class="s-panel" x="108" y="54" width="56" height="46" rx="3"/>
+    <rect class="s-wood-dark" x="188" y="8" width="16" height="92" rx="2"/>
+    <rect class="s-wood" x="206" y="20" width="20" height="80" rx="2"/>
+    <rect class="s-wood-dark" x="0" y="100" width="240" height="12" rx="2"/>
+    <rect class="s-wood-dark" x="24" y="112" width="8" height="8"/>
+    <rect class="s-wood-dark" x="208" y="112" width="8" height="8"/>
+  </svg>
+
+  <!-- Door out (right), with its exit sign. -->
+  <svg style="left: 950px; bottom: 118px; width: 198px; height: 360px;" viewBox="0 0 220 400">
+    <rect class="s-exit" x="60" y="0" width="100" height="34" rx="4"/>
+    <rect x="80" y="14" width="60" height="6" rx="3" fill="#fafaf7"/>
+    <rect class="s-trim" x="20" y="50" width="180" height="350"/>
+    <rect class="s-wood" x="32" y="62" width="156" height="338"/>
+    <rect class="s-panel" x="52" y="86" width="116" height="120" rx="3"/>
+    <rect class="s-panel" x="52" y="226" width="116" height="150" rx="3"/>
+    <circle class="s-metal" cx="166" cy="226" r="8"/>
+    <rect class="s-metal" x="150" y="222" width="22" height="8" rx="4"/>
+  </svg>
+</body>
+</html>
