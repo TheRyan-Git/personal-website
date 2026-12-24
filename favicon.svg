@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Site icon: an open door into the room, in the accent colour.
+       PNG copies (favicon-32.png, apple-touch-icon.png) are made from this
+       file; see images/README.md if you change it. -->
+  <rect width="64" height="64" rx="14" fill="#a3431f"/>
+  <rect x="17" y="11" width="30" height="44" rx="2" fill="#fbf8f2"/>
+  <rect x="21" y="15" width="22" height="40" fill="#d4e6f3"/>
+  <rect x="21" y="45" width="22" height="10" fill="#b9d3a5"/>
+  <polygon points="43,15 50,12 50,58 43,55" fill="#6b4828"/>
+  <rect x="11" y="55" width="42" height="3" rx="1.5" fill="#fbf8f2"/>
+</svg>

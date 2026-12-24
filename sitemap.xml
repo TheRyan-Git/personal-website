@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One page, one entry. If the site moves to its own domain, change the
+     address here and in the <head> of index.html. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://theryan-git.github.io/personal-website/</loc>
+  </url>
+</urlset>
