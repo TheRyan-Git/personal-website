@@ -52,7 +52,9 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Skips the stop nav to the first stop (in the room it also moves the
+       camera there and puts keyboard focus on it). -->
+  <a class="skip-link" href="#entrance">Skip to content</a>
 
   <header class="site-header">
     <span class="site-header__name">[NAME]</span>
@@ -312,7 +314,7 @@
                     <span class="contact__label">Email</span>
                     <span class="contact__value" data-contact-email>[EMAIL]</span>
                   </a>
-                  <button class="contact__copy pill" type="button" data-copy-email hidden>Copy</button>
+                  <button class="contact__copy pill" type="button" data-copy-email hidden><span data-copy-word>Copy</span><span class="visually-hidden"> email address</span></button>
                 </li>
                 <li class="contact__item">
                   <a class="contact__link" href="https://github.com/TheRyan-Git" data-contact-link>

@@ -208,6 +208,7 @@ a {
 
 .skip-link {
   position: absolute;
+  z-index: 10;
   left: -999px;
   top: 0;
   padding: var(--space-2) var(--space-4);
@@ -218,6 +219,26 @@ a {
 .skip-link:focus {
   left: var(--space-4);
   top: var(--space-4);
+}
+
+/* Read by screen readers, not shown (e.g. " email address" on Copy). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A stop takes focus only briefly, when a link walks the camera to it
+   (js/main.js); it is a whole screen, so it gets no ring of its own. */
+.stop[tabindex="-1"]:focus {
+  outline: none;
 }
 
 .site-header,
@@ -245,8 +266,6 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* Keep headings clear of the sticky stop nav on the vertical page. */
-  scroll-margin-top: 3.5rem;
 }
 
 .stop h1 {
@@ -657,6 +676,14 @@ a {
  * tall for the room, or printing): the same stops as normal sections, with
  * the stop nav kept at the top of the screen.
  */
+/* Anything the browser scrolls to (a stop from the nav, a link reached with
+   Tab or Shift+Tab, a find-in-page match) stops clear of the sticky nav
+   instead of underneath it, and clear of the bottom edge so a focus ring is
+   never cut off. */
+html:not(.has-scroll-engine) {
+  scroll-padding: calc(3.5rem + var(--space-2)) 0 var(--space-4);
+}
+
 html:not(.has-scroll-engine) .stop-nav {
   position: sticky;
   top: 0;

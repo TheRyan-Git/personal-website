@@ -67,19 +67,22 @@
     var canCopy = window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText;
     if (!/^mailto:/i.test(href) || !/^[^\s@]+@[^\s@]+$/.test(address) || !canCopy) return;
 
-    var label = button.textContent;
+    // Only the visible word changes ("Copy" / "Copied"). The hidden " email
+    // address" after it completes the name screen readers hear, and the
+    // spoken name always starts with the word on screen (for voice control).
+    var word = button.querySelector("[data-copy-word]") || button;
+    var label = word.textContent;
     var resetTimer = 0;
     function report(buttonText, message) {
-      button.textContent = buttonText;
+      word.textContent = buttonText;
       if (status) status.textContent = message;
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(function () {
-        button.textContent = label;
+        word.textContent = label;
         if (status) status.textContent = "";
       }, 4000);
     }
 
-    button.setAttribute("aria-label", "Copy email address");
     button.hidden = false;
     button.addEventListener("click", function () {
       navigator.clipboard.writeText(address).then(function () {
@@ -147,6 +150,11 @@
         img.src = src;
         img.alt = text(image.alt);
         img.hidden = false;
+        if (!img.alt && window.console) {
+          // Shown as decoration (screen readers skip it) until alt is added.
+          window.console.warn("data/projects.json: the image for \u201c" + text(project.title) +
+            "\u201d has no alt text. Add \"alt\": \"what the photo shows\".");
+        }
       } else {
         img.remove();
       }
@@ -232,9 +240,11 @@
     var cue = room.querySelector(".enter-cue");
     var cueProgress = "";
     var navLinks = Array.prototype.slice.call(room.querySelectorAll(".stop-nav a[href^='#']"));
-    // Every in-room link to a stop (the nav plus cues such as "Scroll to
-    // enter") moves the camera instead of jumping.
-    var stopLinks = Array.prototype.slice.call(room.querySelectorAll("a[href^='#']"));
+    // Every link to a stop (the nav, cues such as "Scroll to enter", and the
+    // skip link) moves the camera instead of jumping.
+    var stopLinks = Array.prototype.slice.call(
+      document.querySelectorAll(".skip-link[href^='#'], [data-room] a[href^='#']")
+    );
     // The room needs motion, a wide enough screen and a tall enough one
     // (landscape phones are wide but short). Otherwise: a vertical page.
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -277,6 +287,8 @@
     var retryTimer = 0;
     // Whether sync() has run once.
     var synced = false;
+    // The stop being focused by focusStop(), which moves the camera itself.
+    var focusTarget = null;
 
     function clamp(v, min, max) {
       return Math.min(max, Math.max(min, v));
@@ -473,6 +485,29 @@
       if (window.history && window.history.pushState) {
         window.history.pushState(null, "", href);
       }
+      focusStop(index);
+    }
+
+    // Move keyboard focus to a stop, as following a link to it on a normal
+    // page would. Without this, "Back to the entrance" keeps focus on a link
+    // the camera has just left, off screen. The stop is focusable only until
+    // focus leaves it, so mouse clicks on its text never focus it.
+    function focusStop(index) {
+      var stop = stops[index];
+      if (!stop.hasAttribute("tabindex")) {
+        stop.setAttribute("tabindex", "-1");
+        stop.addEventListener("blur", function onBlur() {
+          stop.removeAttribute("tabindex");
+          stop.removeEventListener("blur", onBlur);
+        });
+      }
+      focusTarget = stop;
+      try {
+        stop.focus({ preventScroll: true });
+      } catch (e) {
+        // Focus is a convenience; the camera is already moving.
+      }
+      focusTarget = null;
     }
 
     function onHashChange() {
@@ -483,7 +518,8 @@
 
     // Keyboard users: tabbing into a stop moves the camera to it.
     function onFocusIn(event) {
-      if (!active) return;
+      // A stop focused by focusStop() is already being walked to smoothly.
+      if (!active || event.target === focusTarget) return;
       var stop = event.target.closest ? event.target.closest("[data-stop]") : null;
       if (!stop) return;
       var index = stops.indexOf(stop);
@@ -606,6 +642,25 @@
     world.addEventListener("load", function (event) {
       if (event.target && event.target.tagName === "IMG") onContentChange();
     }, true);
+    // Text made larger or more spaced out without resizing the window (text-only
+    // zoom, a minimum font size, a reader's own style sheet) can make a panel
+    // too tall for its screen; then the vertical page takes over instead of
+    // the text being cut off. Checked a frame later, outside the observer.
+    if (window.ResizeObserver) {
+      var sizeCheck = false;
+      var panelObserver = new window.ResizeObserver(function () {
+        if (!active || sizeCheck) return;
+        sizeCheck = true;
+        window.requestAnimationFrame(function () {
+          sizeCheck = false;
+          if (active) onContentChange();
+        });
+      });
+      stops.forEach(function (stop) {
+        var panel = stop.querySelector(".stop__panel");
+        if (panel) panelObserver.observe(panel);
+      });
+    }
     stopLinks.forEach(function (link) {
       link.addEventListener("click", onNavClick);
     });
